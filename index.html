@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Especialista em Alisamento Capilar, semi definitiva e Botox com aspecto natural.">
+    <title>Studio Andressa Hair - Especialista em Alisamentos</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* --- CONFIGURAÇÕES GERAIS (CSS) --- */
+        :root {
+            --primary-color: #d4a373; /* Tom Dourado/Bege */
+            --secondary-color: #faedcd; /* Creme claro */
+            --text-dark: #333333;
+            --text-light: #ffffff;
+            --bg-light: #fdfdfd;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background-color: var(--bg-light);
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 1rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* --- CABEÇALHO / HEADER --- */
+        header {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            font-weight: 700;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .btn-agendar {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 700;
+            transition: transform 0.3s;
+        }
+
+        .btn-agendar:hover {
+            transform: scale(1.05);
+            background-color: #c59260;
+        }
+
+        /* Menu Hamburguer (Mobile) */
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* --- HERO SECTION (CAPA) --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1562322140-8baeececf3df?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--text-light);
+            margin-top: 70px; 
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        .btn-cta {
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            color: white;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border-radius: 5px;
+            font-weight: bold;
+            display: inline-block;
+            transition: transform 0.3s;
+        }
+        
+        .btn-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(220, 39, 67, 0.4);
+        }
+
+        /* --- SERVIÇOS --- */
+        .services {
+            padding: 80px 0;
+            background-color: #fff;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 50px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--secondary-color);
+            padding: 30px;
+            border-radius: 10px;
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        /* --- SOBRE --- */
+        .about {
+            padding: 80px 0;
+            background-color: var(--bg-light);
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-img {
+            flex: 1;
+            text-align: center;
+        }
+
+        .about-img img {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        /* --- LOCALIZAÇÃO (NOVO) --- */
+        .location {
+            padding: 80px 0;
+            background-color: #fff;
+            text-align: center;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 400px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-top: 20px;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* --- BOTÃO FLUTUANTE INSTAGRAM --- */
+        .instagram-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 40px;
+            right: 40px;
+            background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%,#d6249f 60%,#285AEB 90%);
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 3px #999;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .instagram-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 15px rgba(214, 36, 159, 0.6);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #222;
+            color: #fff;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        footer p {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+
+        /* --- RESPONSIVIDADE (Celular) --- */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: #fff;
+                text-align: center;
+                padding: 20px 0;
+                box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            
+            .about-content {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container navbar">
+            <a href="#" class="logo">Andressa Hair</a>
+            <div class="menu-toggle" id="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#servicos">Técnicas</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#localizacao">Localização</a></li> <li><a href="https://www.instagram.com/hair.andressac/" target="_blank" class="btn-agendar"><i class="fab fa-instagram"></i> Agendar</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section class="hero" id="inicio">
+        <div class="container hero-content">
+            <h1>O Liso dos Seus Sonhos</h1>
+            <p>Especialista em realinhamento térmico, progressivas sem formol e tratamento capilar. <br>Acompanhe nossos resultados diários.</p>
+            <a href="https://www.instagram.com/hair.andressac/" target="_blank" class="btn-cta">
+                <i class="fab fa-instagram"></i> Agende já seu horário
+            </a>
+        </div>
+    </section>
+
+    <section class="services" id="servicos">
+        <div class="container">
+            <h2 class="section-title">Nossos Procedimentos</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <i class="fas fa-magic service-icon"></i>
+                    <h3>Progressiva Orgânica</h3>
+                    <p>Alisamento 100% livre de formol, compatível com diversas químicas. Brilho espelhado e liso natural.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-pump-soap service-icon"></i>
+                    <h3>Botox Capilar</h3>
+                    <p>Redução de volume e frizz, devolvendo a massa capilar e hidratando profundamente os fios.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-spa service-icon"></i>
+                    <h3>Selagem Térmica</h3>
+                    <p>Fechamento das cutículas para um cabelo mais forte, com menos quebra e muito mais brilho.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about" id="sobre">
+        <div class="container about-content">
+            <div class="about-img">
+                <img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Profissional aplicando produto">
+            </div>
+            <div class="about-text">
+                <h2 class="section-title" style="text-align: left;">Cuidado e Excelência</h2>
+                <p>Com mais de 5 anos de experiência no mercado da beleza, nosso studio é focado exclusivamente em transformações e tratamentos capilares.</p>
+                <br>
+                <p>Postamos diariamente o processo e o resultado das nossas clientes nos Stories. Venha conferir a realidade do nosso trabalho.</p>
+                <br>
+                <a href="https://www.instagram.com/hair.andressac/" target="_blank" style="color: var(--primary-color); font-weight: bold;">Siga nosso perfil &rarr;</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="location" id="localizacao">
+        <div class="container">
+            <h2 class="section-title">Onde Estamos</h2>
+            <p>Venha nos visitar no coração da zona sul. Estacionamento fácil e ambiente climatizado.</p>
+            <p style="margin-bottom: 20px; font-weight: bold;">Av. Otto Niemeyer, 1741 - Sala 14 - Tristeza, Porto Alegre - RS</p>
+            
+            <div class="map-container">
+                <iframe 
+                    src="https://maps.google.com/maps?q=Av.+Otto+Niemeyer,+1741,+Porto+Alegre&t=&z=15&ie=UTF8&iwloc=&output=embed" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+            <br>
+            <a href="https://www.google.com/maps/dir//Av.+Otto+Niemeyer,+1741+-+Camaqu%C3%A3,+Porto+Alegre+-+RS,+91910-180" target="_blank" class="btn-agendar" style="font-size: 0.9rem;">
+                <i class="fas fa-map-marker-alt"></i> Traçar Rota no GPS
+            </a>
+        </div>
+    </section>
+
+    <footer id="contato">
+        <div class="container">
+            <h3>Andressa Hair</h3>
+            <p>Av. Otto Niemeyer, 1741 - sala 14, Tristeza - Porto Alegre</p>
+            <div style="margin-top: 20px; font-size: 1.5rem;">
+                <a href="https://www.instagram.com/hair.andressac/" target="_blank" style="margin: 0 10px;"><i class="fab fa-instagram"></i></a>
+            </div>
+            <p>&copy; 2025 - Andressa Hair.</p>
+        </div>
+    </footer>
+
+    <a href="https://www.instagram.com/hair.andressac/" class="instagram-float" target="_blank">
+        <i class="fab fa-instagram"></i>
+    </a>
+
+    <script>
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navLinks = document.querySelector('.nav-links');
+
+        mobileMenu.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+    </script>
+</body>
+</html>
